@@ -5,7 +5,11 @@
 __pycache__/
 *.pyc
 *.pyo
+.ipynb_checkpoints/
 
 # large data and models at the root — not pushed (regenerate locally)
 /data/
 /models/
+
+# raw dataset — download from UNB
+Raw_files/
