@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Intrusion Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="mark">
+        <span class="sig"></span>
+        <div>
+          <h1>Network Intrusion Detection</h1>
+          <p>Live flow classification console</p>
+        </div>
+      </div>
+      <div class="engine"><span class="pulse"></span>Random Forest · per-flow</div>
+    </header>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="windowSelect">Traffic source</label>
+        <select id="windowSelect"></select>
+      </div>
+      <div class="field narrow">
+        <label for="speed">Feed speed</label>
+        <input type="range" id="speed" min="1" max="15" value="3">
+      </div>
+      <button id="startBtn" class="run">Start monitoring</button>
+      <button id="stopBtn" class="halt" disabled>Stop</button>
+      <span class="sep"></span>
+      <div class="field">
+        <label for="attackType">Inject attack</label>
+        <select id="attackType"></select>
+      </div>
+      <button id="injectBtn" class="attack-btn" disabled>⚡ Inject attack</button>
+    </div>
+
+    <section id="banner" class="banner idle">
+      <div class="scan"></div>
+      <div class="banner-left">
+        <div class="banner-main" id="bannerMain">Standing by</div>
+        <div class="banner-sub" id="bannerSub">Pick a traffic source and start monitoring. Inject an attack to see the model respond.</div>
+      </div>
+      <div class="rate">
+        <svg id="spark" viewBox="0 0 170 44" preserveAspectRatio="none"></svg>
+        <div class="rate-lab">Flows / sec</div>
+      </div>
+    </section>
+
+    <section class="gauges">
+      <div class="gauge g-flows"><div class="g-val" id="tFlows">0</div><div class="g-lab">Flows processed</div></div>
+      <div class="gauge g-attack"><div class="g-val" id="tAttacks">0</div><div class="g-lab">Attacks detected</div></div>
+      <div class="gauge g-benign"><div class="g-val" id="tBenign">0</div><div class="g-lab">Benign flows</div></div>
+      <div class="gauge g-top"><div class="g-val" id="tTop">—</div><div class="g-lab">Dominant threat</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="left">
+        <div class="card feed">
+          <div class="card-head">Live flow feed <span class="hint">each row = one connection</span></div>
+          <div class="feed-scroll">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Source</th><th>Destination</th><th>Port</th><th>Prediction</th><th>What it is</th></tr>
+              </thead>
+              <tbody id="feedBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="card graph-card">
+          <div class="card-head">Connection structure <span class="hint">how the graph model separates attacks</span></div>
+          <div class="graph-legend">
+            <span><i class="lg-node"></i> endpoint (IP:port)</span>
+            <span><i class="lg-line jade"></i> benign flow</span>
+            <span><i class="lg-line coral"></i> attack flow</span>
+          </div>
+          <svg id="graphSvg" viewBox="0 0 600 430" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="graphCallout" class="graph-callout">Start monitoring to build the live connection graph.</div>
+        </div>
+
+        <div class="subgrid">
+          <div class="card spotlight">
+            <div class="card-head">What the model sees <span class="hint">latest flow vs benign</span></div>
+            <div class="spot-body">
+              <div class="spot-row">
+                <div class="spot-lab">Flow duration</div>
+                <div class="spot-bar"><div class="spot-mid"></div><div id="spDurFill" class="spot-fill"></div></div>
+                <div id="spDurVal" class="spot-val">—</div>
+              </div>
+              <div class="spot-row">
+                <div class="spot-lab">Packets / sec</div>
+                <div class="spot-bar"><div class="spot-mid"></div><div id="spPpsFill" class="spot-fill"></div></div>
+                <div id="spPpsVal" class="spot-val">—</div>
+              </div>
+              <div class="spot-row">
+                <div class="spot-lab">Max pkt size</div>
+                <div class="spot-bar"><div class="spot-mid"></div><div id="spPszFill" class="spot-fill"></div></div>
+                <div id="spPszVal" class="spot-val">—</div>
+              </div>
+              <div class="spot-note" id="spotNote">Waiting for traffic…</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">Threat breakdown</div>
+            <div id="bars" class="bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

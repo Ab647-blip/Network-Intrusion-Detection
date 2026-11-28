@@ -1,0 +1,11 @@
+# virtual environment
+.venv/
+
+# python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# large data and models at the root — not pushed (regenerate locally)
+/data/
+/models/

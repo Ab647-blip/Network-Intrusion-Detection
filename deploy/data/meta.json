@@ -1,0 +1,121 @@
+{
+  "catalogue": [
+    {
+      "id": 0,
+      "label": "Bot",
+      "flows": 1000,
+      "attacks": 0
+    },
+    {
+      "id": 1,
+      "label": "DDoS",
+      "flows": 1000,
+      "attacks": 0
+    },
+    {
+      "id": 2,
+      "label": "DoS GoldenEye",
+      "flows": 1000,
+      "attacks": 1000
+    },
+    {
+      "id": 3,
+      "label": "DoS Hulk",
+      "flows": 1000,
+      "attacks": 1000
+    },
+    {
+      "id": 4,
+      "label": "DoS Slowhttptest",
+      "flows": 1000,
+      "attacks": 1000
+    },
+    {
+      "id": 5,
+      "label": "DoS slowloris",
+      "flows": 1000,
+      "attacks": 1000
+    },
+    {
+      "id": 6,
+      "label": "FTP-Patator",
+      "flows": 670,
+      "attacks": 670
+    },
+    {
+      "id": 7,
+      "label": "Heartbleed",
+      "flows": 2,
+      "attacks": 2
+    },
+    {
+      "id": 8,
+      "label": "Infiltration",
+      "flows": 1000,
+      "attacks": 0
+    },
+    {
+      "id": 9,
+      "label": "PortScan",
+      "flows": 1000,
+      "attacks": 0
+    },
+    {
+      "id": 10,
+      "label": "SSH-Patator",
+      "flows": 478,
+      "attacks": 478
+    },
+    {
+      "id": 11,
+      "label": "Web Attack - Brute Force",
+      "flows": 197,
+      "attacks": 197
+    },
+    {
+      "id": 12,
+      "label": "Web Attack - Sql Injection",
+      "flows": 7,
+      "attacks": 7
+    },
+    {
+      "id": 13,
+      "label": "Web Attack - XSS",
+      "flows": 166,
+      "attacks": 166
+    },
+    {
+      "id": 14,
+      "label": "Normal traffic",
+      "flows": 1000,
+      "attacks": 0
+    },
+    {
+      "id": 15,
+      "label": "Normal traffic",
+      "flows": 1000,
+      "attacks": 0
+    }
+  ],
+  "attack_types": [
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force",
+    "Web Attack - Sql Injection",
+    "Web Attack - XSS"
+  ],
+  "baseline": {
+    "dur": 0.040968894958496094,
+    "pps": -0.19213998317718506,
+    "psz": 0.005240387748926878
+  }
+}
