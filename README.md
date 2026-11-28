@@ -11,10 +11,10 @@ runs the model and visualises how it detects attacks.
 
 ## Overview
 
-Network intrusion detection is usually treated as a flow-by-flow classification
+Network intrusion detection is usually treated as a flow by flow classification
 problem: each network connection is described by a set of statistics and labelled
 as normal or malicious. This project asks whether modelling the **structure** of
-the traffic — who connects to whom — helps. We build two models on the CICIDS2017
+the traffic who connects to whom helps. We build two models on the CICIDS2017
 dataset: a **Random Forest** that sees each flow in isolation, and an
 **E-GraphSAGE** graph neural network that sees each flow as an edge in a graph of
 connected endpoints. We compare them rigorously (multiple random seeds, per-class
