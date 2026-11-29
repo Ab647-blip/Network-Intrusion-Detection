@@ -210,8 +210,5 @@ the notebooks. The small app model can be rebuilt from the full one with
 ---
 
 ## Reports & Demo
-
-- **Final report:** `reports/F26-10_final.pdf`
-- **Phase reports:** `reports/` (Phases 1–5)
 - **Hosted web app:** **https://network-intrusion-detection-udjz.onrender.com/**
 
