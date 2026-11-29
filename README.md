@@ -1,6 +1,6 @@
 # Network Intrusion Detection: Graph Neural Networks vs Traditional Machine Learning
 
-**Group F26-10** · AI Course Semester Project · Dataset: CICIDS2017
+**https://network-intrusion-detection-udjz.onrender.com/ **
 
 A comparison of a graph neural network (E-GraphSAGE) against a traditional
 machine-learning baseline (Random Forest) for classifying network traffic flows
@@ -213,15 +213,5 @@ the notebooks. The small app model can be rebuilt from the full one with
 
 - **Final report:** `reports/F26-10_final.pdf`
 - **Phase reports:** `reports/` (Phases 1–5)
-- **Video demonstration:** **[link — TODO]**
-- **Hosted web app:** **[link — TODO]**
+- **Hosted web app:** **https://network-intrusion-detection-udjz.onrender.com/**
 
----
-
-## Authors
-
-Group **F26-10**
-
-- Abdul Rehman — 24L-2613
-- Waniya Sohail — 24L-2552
-- Ghulam Murtaza — 24L-2566
